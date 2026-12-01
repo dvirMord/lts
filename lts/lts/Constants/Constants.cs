@@ -45,6 +45,7 @@ public static class Constants
         public const string SectionName = "KafkaConsumer";
         public const string BootstrapServers = "localhost:9092";
         public const string Topic = "telemetry.packets.raw";
+        public const string LookupGroupId = "raven-lts-lookup";
         public const string GroupIdPrefix = "raven-consumer";
         public const string GroupIdFormat = "{0}-{1}-{2}";
     }
@@ -96,5 +97,17 @@ public static class Constants
     public static class TelemetryStreamAdditionalMessages
     {
         public const string SwaggerUrlLocalhost = "http://localhost:5094";
+    }
+    public static class TelemetryLookup
+    {
+        // records read on each side of the found offset - 10 in total, enough for a stable median
+        public const int WindowHalfSize = 5;
+        public const int KafkaQueryTimeoutSeconds = 5;
+        public const int ConsumeTimeoutSeconds = 1;
+    }
+
+    public static class TelemetryLookupMessages
+    {
+        public const string FrameNotFound = "No telemetry frame found for Drone ID '{0}' at UTC '{1}'.";
     }
 }

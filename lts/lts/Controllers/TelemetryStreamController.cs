@@ -1,18 +1,22 @@
 using Confluent.Kafka;
+using lts.Constants;
 using lts.DTOs;
 using lts.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using System.Collections.Concurrent;
 using static lts.Constants.Constants.ControllerMessages;
+using static lts.Constants.Constants;
 
 [ApiController]
 [Route("api/lts/v1")]
 public class TelemetryStreamController : ControllerBase
 {
     private readonly ITelemetryStreamService _telemetryStreamService;
-    public TelemetryStreamController(ITelemetryStreamService telemetryStreamService)
+    private readonly ITelemetryLookupService _telemetryLookupService;
+    public TelemetryStreamController(ITelemetryStreamService telemetryStreamService, ITelemetryLookupService telemetryLookupService)
     {
         this._telemetryStreamService = telemetryStreamService;
+        this._telemetryLookupService = telemetryLookupService;
     }
 
     [HttpPost("start")]
@@ -51,5 +55,17 @@ public class TelemetryStreamController : ControllerBase
 
         var activePartitions = this._telemetryStreamService.GetActiveStreams();
         return Ok(new { activePartitions, count = activePartitions.Count });
+    }
+        
+    [HttpGet("frame")]
+    public IActionResult GetFrame([FromQuery] FrameLookupRequest request)
+    {
+        FrameLookupResponse? frame = this._telemetryLookupService.FindClosestFrame(request.DroneId, request.Utc!.Value);
+        if(frame == null)
+        {
+            return NotFound(new { message = string.Format(TelemetryLookupMessages.FrameNotFound, request.DroneId, request.Utc) });
+        }
+
+        return Ok(frame);
     }
 }
