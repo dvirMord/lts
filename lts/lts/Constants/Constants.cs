@@ -119,6 +119,17 @@ public static class Constants
         public const int ConsumeTimeoutSeconds = 1;
     }
 
+    public static class StreamRegistry
+    {
+        // about one second of frames at the fastest drone we have (~30 per second)
+        public const int SubscriberQueueCapacity = 30;
+    }
+
+    public static class StreamRegistryMessages
+    {
+        public const string NoTelemetryPartition = "Drone {DroneId} has no telemetry partition in uav-manager - closing its subscribers.";
+    }
+
     public static class TelemetryLookupMessages
     {
         public const string FrameNotFound = "No telemetry frame found for Drone ID '{0}' at UTC '{1}'.";

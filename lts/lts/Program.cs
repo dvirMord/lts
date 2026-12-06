@@ -24,6 +24,7 @@ builder.Services.AddSwaggerGen(options =>
 builder.Services.AddSingleton<IKafkaConsumerFactory, KafkaConsumerFactory>();
 builder.Services.AddSingleton<ITelemetryStreamService, TelemetryStreamService>();
 builder.Services.AddSingleton<IGeoServerClient, GeoServerClient>();
+builder.Services.AddSingleton<ISubscriberRegistry, SubscriberRegistry>();
 builder.Services.AddScoped<ITelemetryLookupService, TelemetryLookupService>();
 builder.Services.AddHostedService<GeoServerListenerHostedService>();
 builder.Services.AddHttpClient<IUavManagerClient, UavManagerClient>(client =>
