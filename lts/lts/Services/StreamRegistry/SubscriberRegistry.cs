@@ -74,6 +74,7 @@ public class SubscriberRegistry : ISubscriberRegistry
         }
 
         using var consumer = this._kafkaConsumerFactory.CreateConsumer(partition.Value);
+        this._logger.LogInformation(StreamRegistryMessages.ReaderStarted, droneId, partition);
         try
         {
             while (!ct.IsCancellationRequested)
@@ -89,21 +90,21 @@ public class SubscriberRegistry : ISubscriberRegistry
         }
         catch (ConsumeException ex)
         {
-            this._logger.LogError(ex, TelemetryStreamMessages.ConsumeException, ex.Error.Reason);
+            this._logger.LogError(ex, StreamRegistryMessages.ConsumeError, ex.Error.Reason);
         }
         catch (OperationCanceledException)
         {
-            this._logger.LogInformation(TelemetryStreamMessages.ConsumerLoopCancelled, partition);
+            this._logger.LogInformation(StreamRegistryMessages.ReaderStopped, droneId, partition);
         }
         catch (Exception ex)
         {
-            this._logger.LogError(ex, TelemetryStreamMessages.ConsumerLoopError, partition);
+            this._logger.LogError(ex, StreamRegistryMessages.ReaderError, droneId, partition);
         }
         finally
         {
             consumer.Close();
             await this.CloseDroneAsync(droneId, droneStream);
-            this._logger.LogInformation(TelemetryStreamMessages.ConsumerResourcesCleanedUp, partition);
+            this._logger.LogInformation(StreamRegistryMessages.ReaderClosed, droneId, partition);
         }
 
     }
@@ -119,7 +120,7 @@ public class SubscriberRegistry : ISubscriberRegistry
         if (frame is null)
         {
             this._logger.LogInformation(
-                TelemetryStreamMessages.PayloadReceived,
+                StreamRegistryMessages.UnreadablePayload,
                 result.Partition.Value,
                 result.Offset.Value,
                 result.Message.Value);
