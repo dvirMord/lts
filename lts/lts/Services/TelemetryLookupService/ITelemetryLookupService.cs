@@ -3,5 +3,5 @@
 namespace lts.Interfaces;
 public interface ITelemetryLookupService
 {
-    FrameLookupResponse? FindClosestFrame(string droneId, DateTimeOffset utc);
+    Task<FrameLookupResponse?> FindClosestFrameAsync(string droneId, DateTimeOffset utc, CancellationToken ct = default);
 }

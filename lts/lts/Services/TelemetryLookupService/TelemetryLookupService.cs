@@ -9,23 +9,25 @@ using static lts.Constants.Constants;
 namespace lts.Services;
 public class TelemetryLookupService: ITelemetryLookupService
 {
-    private readonly Dictionary<string, int> _drones;
     private readonly IOptions<KafkaConsumerConfig> _kafkaConfig;
-    public TelemetryLookupService(IOptions<Dictionary<string, int>> drones, IOptions<KafkaConsumerConfig> kafka)
+    private readonly IUavManagerClient _uavManagerClient;
+
+    public TelemetryLookupService(IOptions<KafkaConsumerConfig> kafka, IUavManagerClient uavManagerClient)
     {
-        this._drones = drones.Value;
         this._kafkaConfig = kafka;
+        this._uavManagerClient = uavManagerClient;
     }
 
-    public FrameLookupResponse? FindClosestFrame(string droneId, DateTimeOffset utc)
+    public async Task<FrameLookupResponse?> FindClosestFrameAsync(string droneId, DateTimeOffset utc, CancellationToken ct = default)
     {
-        if (!this._drones.TryGetValue(droneId, out int partition))
+        int? partition = await this._uavManagerClient.GetTelemetryPartitionAsync(droneId, ct);
+        if (partition == null)
         {
             return null;
         }
 
         using var consumer = this.CreateLookupConsumer();
-        var tp = new TopicPartition(this._kafkaConfig.Value.Topic, new Partition(partition));
+        var tp = new TopicPartition(this._kafkaConfig.Value.Topic, new Partition(partition.Value));
         List<ConsumeResult<string?, string>> window = ReadWindowAround(consumer, tp, utc);
 
         ConsumeResult<string?, string>? closest = FindClosestRecord(window, utc);

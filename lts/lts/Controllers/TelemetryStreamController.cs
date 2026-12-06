@@ -58,9 +58,9 @@ public class TelemetryStreamController : ControllerBase
     }
         
     [HttpGet("frame")]
-    public IActionResult GetFrame([FromQuery] FrameLookupRequest request)
+    public async Task<IActionResult> GetFrame([FromQuery] FrameLookupRequest request, CancellationToken ct)
     {
-        FrameLookupResponse? frame = this._telemetryLookupService.FindClosestFrame(request.DroneId, request.Utc!.Value);
+        FrameLookupResponse? frame = await this._telemetryLookupService.FindClosestFrameAsync(request.DroneId, request.Utc!.Value, ct);
         if(frame == null)
         {
             return NotFound(new { message = string.Format(TelemetryLookupMessages.FrameNotFound, request.DroneId, request.Utc) });

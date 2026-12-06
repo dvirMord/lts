@@ -40,6 +40,19 @@ public static class Constants
         public const string KafkaConsumeError = "Kafka consume error: {0}";
     }
 
+    public static class UavManagerApi
+    {
+        // appsettings.json keys
+        public const string BaseUrlKey = "UavManager:BaseUrl";
+
+        // uav-manager REST routes, relative to the base url
+        public const string Devices = "devices";
+        public const string DeviceById = "devices/{0}";
+
+        // ChannelRo.type of the channel that carries the Kafka partition
+        public const string TelemetryChannelType = "TELEMETRY";
+    }
+
     public static class KafkaDefaults
     {
         public const string SectionName = "KafkaConsumer";

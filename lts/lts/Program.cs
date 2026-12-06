@@ -24,14 +24,15 @@ builder.Services.AddSwaggerGen(options =>
 builder.Services.AddSingleton<IKafkaConsumerFactory, KafkaConsumerFactory>();
 builder.Services.AddSingleton<ITelemetryStreamService, TelemetryStreamService>();
 builder.Services.AddSingleton<IGeoServerClient, GeoServerClient>();
-builder.Services.AddSingleton<ITelemetryLookupService, TelemetryLookupService>();
+builder.Services.AddScoped<ITelemetryLookupService, TelemetryLookupService>();
 builder.Services.AddHostedService<GeoServerListenerHostedService>();
+builder.Services.AddHttpClient<IUavManagerClient, UavManagerClient>(client =>
+    client.BaseAddress = new Uri(builder.Configuration[UavManagerApi.BaseUrlKey]!));
 
 // Kafka Configuration
 builder.Services.Configure<KafkaConsumerConfig>(
     builder.Configuration.GetSection(KafkaConsumerConfig.SectionName));
 
-builder.Services.Configure<Dictionary<string, int>>(builder.Configuration.GetSection("Drones"));
 
 // Configure logging
 builder.Logging.ClearProviders();
