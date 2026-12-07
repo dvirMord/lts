@@ -30,6 +30,8 @@ builder.Services.AddHttpClient<IUavManagerClient, UavManagerClient>(client =>
 // Kafka Configuration
 builder.Services.Configure<KafkaConsumerConfig>(
     builder.Configuration.GetSection(KafkaConsumerConfig.SectionName));
+builder.Services.Configure<StreamGatewayOptions>(
+    builder.Configuration.GetSection(StreamGatewayOptions.SectionName));
 
 
 // Configure logging

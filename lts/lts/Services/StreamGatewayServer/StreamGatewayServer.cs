@@ -1,5 +1,7 @@
-﻿using lts.DTOs;
+﻿using lts.Configuration;
+using lts.DTOs;
 using lts.Interfaces;
+using Microsoft.Extensions.Options;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
@@ -18,11 +20,13 @@ public class StreamGatewayServer: BackgroundService
     };
     private readonly ILogger<StreamGatewayServer> _logger;
     private readonly ISubscriberRegistry _subscriberRegistry;
+    private readonly StreamGatewayOptions _options;
 
-    public StreamGatewayServer(ILogger<StreamGatewayServer> logger, ISubscriberRegistry subscriberRegistry)
+    public StreamGatewayServer(ILogger<StreamGatewayServer> logger, ISubscriberRegistry subscriberRegistry, IOptions<StreamGatewayOptions> options)
     {
         this._logger = logger;
         this._subscriberRegistry = subscriberRegistry;
+        this._options = options.Value;
     }
 
     protected override async Task ExecuteAsync(CancellationToken ct)
@@ -34,9 +38,9 @@ public class StreamGatewayServer: BackgroundService
     {
         try
         {
-            this._tcpListener = new TcpListener(IPAddress.Parse(StreamGatewayConfig.Ip), StreamGatewayConfig.Port);
+            this._tcpListener = new TcpListener(IPAddress.Parse(this._options.Ip), this._options.Port);
             this._tcpListener.Start();
-            this._logger.LogInformation(StreamGatewayMessages.ListeningStarted, StreamGatewayConfig.Ip, StreamGatewayConfig.Port);
+            this._logger.LogInformation(StreamGatewayMessages.ListeningStarted, this._options.Ip, this._options.Port);
 
             while (!ct.IsCancellationRequested)
             {

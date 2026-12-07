@@ -72,8 +72,6 @@ public static class Constants
 
     public static class StreamGatewayConfig
     {
-        public const string Ip = "127.0.0.1";
-        public const int Port = 18080;
         public const string LineDelimiter = "\n";
     }
 
