@@ -76,19 +76,4 @@ public class KafkaTelemetryFrame
             ? result
             : null;
     }
-
-    public string ToFormattedSummary(int partition, long offset)
-    {
-        return $"""
-        ==================== [TELEMETRY FRAME] ====================
-        Partition:     {partition} | Offset: {offset}
-        Timestamp:     {PrecisionTimeStamp}
-        Platform:      {PlatformTailNumber} (Designation: {PlatformDesignation ?? "N/A"}, Mission: {MissionID ?? "N/A"})
-        UAV Position:  Lat: {SensorLatitude}°, Lon: {SensorLongitude}°, Alt: {SensorTrueAltitude} m
-        UAV Attitude:  Heading: {PlatformHeadingAngle}°, Pitch: {PlatformPitchAngle}°, Roll: {PlatformRollAngle}°
-        Gimbal Angles: Azimuth/Pan: {SensorRelativeAzimuthAngle}°, Elevation/Tilt: {SensorRelativeElevationAngle}°
-        Target Center: Lat: {FrameCenterLatitude ?? "N/A"}, Lon: {FrameCenterLongitude ?? "N/A"}, Elev: {FrameCenterElevation ?? "N/A"} m
-        ===========================================================
-        """;
-    }
 }

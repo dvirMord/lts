@@ -14,13 +14,3 @@ public class RaycastRequestDto
     public double? FrameCenterLongitude { get; set; }
     public double? FrameCenterElevation { get; set; }
 }
-
-public class RaycastResponseDto
-{
-    public bool HasIntersection { get; set; }
-    public double GroundLatitude { get; set; }
-    public double GroundLongitude { get; set; }
-    public double GroundAltitudeMeters { get; set; }
-    public double SlantRangeMeters { get; set; }
-    public string StatusMessage { get; set; } = string.Empty;
-}

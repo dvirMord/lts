@@ -28,8 +28,9 @@ public class KafkaConsumerService : IKafkaConsumerService
 
         this._kafkaConsumer = new ConsumerBuilder<string?, string>(consumerConfig).Build();
 
+        // live stream - start at the newest record, not where the last reader stopped
         TopicPartition topicPartition = new TopicPartition(settings.Topic, new Partition(partition));
-        this._kafkaConsumer.Assign(topicPartition);
+        this._kafkaConsumer.Assign(new TopicPartitionOffset(topicPartition, Offset.End));
     }
 
     public ConsumeResult<string?, string>? ConsumeTelemetryFrames(CancellationToken ct = default)

@@ -1,7 +1,6 @@
 using lts.Configuration;
 using lts.Interfaces;
 using lts.Services;
-using lts.Services.GeoServerService;
 using static lts.Constants.Constants;
 using static lts.Constants.Constants.SwaggerConfig;
 using static lts.Constants.Constants.Logging;
@@ -22,13 +21,18 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 builder.Services.AddSingleton<IKafkaConsumerFactory, KafkaConsumerFactory>();
-builder.Services.AddSingleton<ITelemetryStreamService, TelemetryStreamService>();
-builder.Services.AddSingleton<IGeoServerClient, GeoServerClient>();
-builder.Services.AddHostedService<GeoServerListenerHostedService>();
+builder.Services.AddSingleton<ISubscriberRegistry, SubscriberRegistry>();
+builder.Services.AddScoped<ITelemetryLookupService, TelemetryLookupService>();
+builder.Services.AddHostedService<StreamGatewayServer>();
+builder.Services.AddHttpClient<IUavManagerClient, UavManagerClient>(client =>
+    client.BaseAddress = new Uri(builder.Configuration[UavManagerApi.BaseUrlKey]!));
 
 // Kafka Configuration
 builder.Services.Configure<KafkaConsumerConfig>(
     builder.Configuration.GetSection(KafkaConsumerConfig.SectionName));
+builder.Services.Configure<StreamGatewayOptions>(
+    builder.Configuration.GetSection(StreamGatewayOptions.SectionName));
+
 
 // Configure logging
 builder.Logging.ClearProviders();
@@ -51,7 +55,7 @@ if (app.Environment.IsDevelopment())
         options.RoutePrefix = SwaggerConfig.RoutePrefix;
     });
 
-    logger.LogInformation(SwaggerUrl, TelemetryStreamAdditionalMessages.SwaggerUrlLocalhost);
+    logger.LogInformation(SwaggerUrl, SwaggerConfig.LocalUrl);
 }
 
 app.MapControllers();
