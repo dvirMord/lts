@@ -49,6 +49,12 @@ public class KafkaTelemetryFrame
     [JsonPropertyName("PlatformDesignation")]
     public string? PlatformDesignation { get; set; }
 
+    [JsonPropertyName("SensorHorizontalFieldOfView")]
+    public string? SensorHorizontalFieldOfView { get; set; } 
+
+    [JsonPropertyName("SensorVerticalFieldOfView")]
+    public string? SensorVerticalFieldOfView { get; set; } 
+
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalFields { get; set; }
 
@@ -66,7 +72,9 @@ public class KafkaTelemetryFrame
             GimbalElevationDeg = ParseDoubleOrNull(SensorRelativeElevationAngle),
             FrameCenterLatitude = ParseDoubleOrNull(FrameCenterLatitude),
             FrameCenterLongitude = ParseDoubleOrNull(FrameCenterLongitude),
-            FrameCenterElevation = ParseDoubleOrNull(FrameCenterElevation)
+            FrameCenterElevation = ParseDoubleOrNull(FrameCenterElevation),
+            HorizontalFovDeg = ParseDoubleOrNull(SensorHorizontalFieldOfView),
+            VerticalFovDeg = ParseDoubleOrNull(SensorVerticalFieldOfView)
         };
     }
 

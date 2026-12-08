@@ -13,4 +13,6 @@ public class RaycastRequestDto
     public double? FrameCenterLatitude { get; set; }
     public double? FrameCenterLongitude { get; set; }
     public double? FrameCenterElevation { get; set; }
+    public double? HorizontalFovDeg { get; set; }
+    public double? VerticalFovDeg { get; set; }
 }
