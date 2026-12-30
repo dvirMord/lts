@@ -11,28 +11,28 @@ public class KafkaTelemetryFrame
     public string PlatformTailNumber { get; set; } = string.Empty;
 
     [JsonPropertyName("PlatformHeadingAngle")]
-    public string PlatformHeadingAngle { get; set; } = "0";
+    public string? PlatformHeadingAngle { get; set; }
 
     [JsonPropertyName("PlatformPitchAngle")]
-    public string PlatformPitchAngle { get; set; } = "0";
+    public string? PlatformPitchAngle { get; set; }
 
     [JsonPropertyName("PlatformRollAngle")]
-    public string PlatformRollAngle { get; set; } = "0";
+    public string? PlatformRollAngle { get; set; }
 
     [JsonPropertyName("SensorLatitude")]
-    public string SensorLatitude { get; set; } = "0";
+    public string? SensorLatitude { get; set; }
 
     [JsonPropertyName("SensorLongitude")]
-    public string SensorLongitude { get; set; } = "0";
+    public string? SensorLongitude { get; set; }
 
     [JsonPropertyName("SensorTrueAltitude")]
-    public string SensorTrueAltitude { get; set; } = "0";
+    public string? SensorTrueAltitude { get; set; }
 
     [JsonPropertyName("SensorRelativeAzimuthAngle")]
-    public string SensorRelativeAzimuthAngle { get; set; } = "0";
+    public string? SensorRelativeAzimuthAngle { get; set; }
 
     [JsonPropertyName("SensorRelativeElevationAngle")]
-    public string SensorRelativeElevationAngle { get; set; } = "0";
+    public string? SensorRelativeElevationAngle { get; set; }
 
     [JsonPropertyName("FrameCenterLatitude")]
     public string? FrameCenterLatitude { get; set; }
